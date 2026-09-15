@@ -1,4 +1,4 @@
-# ✋ Hand Gesture Recognition
+#  Hand Gesture Recognition
 
 > A real-time **hand gesture recognition** system that detects five hand gestures from a live webcam feed using **MediaPipe Hand Landmarker** and a **Random Forest** classifier. The project also includes a gesture-controlled PDF viewer that allows users to navigate PDF documents using hand movements.
 
@@ -7,7 +7,7 @@ Built with **Python, OpenCV, MediaPipe, Scikit-learn, NumPy, Joblib, and PyMuPDF
 ---
 <img width="667" height="308" alt="Screenshot 2026-06-25 035721" src="https://github.com/user-attachments/assets/3cf14c7b-27c0-4280-b593-638f8380c2f4" />
 
-## 📌 Overview
+##  Overview
 
 This project implements a complete machine-learning pipeline for recognizing hand gestures in real time.
 
@@ -29,7 +29,7 @@ The trained model can then be used for real-time webcam recognition and as a hum
 
 ---
 
-# ✨ Key Features
+# Key Features
 
 *  **Real-Time Recognition** — recognizes gestures directly from a webcam.
 *  **MediaPipe Hand Landmarks** — uses 21 hand landmarks instead of raw pixels.
@@ -165,7 +165,7 @@ The final normalized coordinates are flattened into a 63-dimensional feature vec
 
 ---
 
-# 🌲 Machine Learning Model
+#  Machine Learning Model
 
 The classifier is implemented using a Scikit-learn Pipeline:
 
@@ -226,7 +226,7 @@ This prevents low-confidence predictions from immediately being treated as valid
 
 ---
 
-# 📈 Live Visualization
+#  Live Visualization
 
 The webcam interface provides visual feedback including:
 
@@ -286,7 +286,7 @@ COOLDOWN = 1.5
 
 ---
 
-# 📑 PDF Processing
+#  PDF Processing
 
 The PDF viewer uses **PyMuPDF (`fitz`)**.
 
@@ -320,61 +320,8 @@ PDF_PATH = "./chapter1.pdf"
 
 ---
 
-# 📂 Project Structure
 
-```text
-hand-gesture-recognition/
-│
-├── Data/
-│   ├── train/
-│   │   ├── ok/
-│   │   ├── peace/
-│   │   ├── stop/
-│   │   ├── like/
-│   │   └── dislike/
-│   │
-│   └── test/
-│       ├── ok/
-│       ├── peace/
-│       ├── stop/
-│       ├── like/
-│       └── dislike/
-│
-├── main.py
-│   └── Real-time webcam gesture recognition
-│
-├── link_to_pdf.py
-│   └── Gesture-controlled PDF viewer
-│
-├── train.py
-│   └── Train the Random Forest model
-│
-├── test.py
-│   └── Evaluate the trained model
-│
-├── data_loader.py
-│   └── Load images and extract landmarks
-│
-├── model.py
-│   └── Random Forest model architecture
-│
-├── settings.py
-│   └── Project configuration
-│
-├── hand_landmarker.task
-│   └── MediaPipe Hand Landmarker model
-│
-├── hand_gesture_sklearn.joblib
-│   └── Trained classification pipeline
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
----
-
-# 🛠️ Tech Stack
+#  Tech Stack
 
 | Technology        | Purpose                             |
 | ----------------- | ----------------------------------- |
@@ -389,22 +336,9 @@ hand-gesture-recognition/
 
 ---
 
-# ⚙️ Requirements
-
-* Python 3.9+
-* Webcam
-* MediaPipe
-* OpenCV
-* Scikit-learn
-* NumPy
-* Joblib
-* PyMuPDF
-
----
 
 
-
-# 📦 MediaPipe Model
+#  MediaPipe Model
 
 The project requires:
 
@@ -573,7 +507,7 @@ to quit.
 
 ---
 
-# 📄 PDF Controller
+#  PDF Controller
 
 To start the gesture-controlled PDF viewer:
 
@@ -591,131 +525,8 @@ The application displays the PDF and camera feed simultaneously.
 
 ---
 
-# 🔄 Complete Workflow
 
-```text
-                  ┌───────────────┐
-                  │    Dataset    │
-                  └───────┬───────┘
-                          │
-                          ▼
-                ┌──────────────────┐
-                │ MediaPipe        │
-                │ Hand Landmarker  │
-                └────────┬─────────┘
-                         │
-                         ▼
-                 21 Hand Landmarks
-                         │
-                         ▼
-                 Feature Extraction
-                         │
-                         ▼
-                Normalization
-                         │
-                         ▼
-                 63-D Features
-                         │
-                         ▼
-                StandardScaler
-                         │
-                         ▼
-              Random Forest Model
-                         │
-                ┌────────┴────────┐
-                │                 │
-                ▼                 ▼
-            Evaluation        Real-Time
-                │                 │
-                │                 ▼
-                │             Webcam
-                │                 │
-                │                 ▼
-                │          Gesture Detection
-                │                 │
-                │          ┌──────┴──────┐
-                │          │             │
-                │          ▼             ▼
-                │       Display       PDF Control
-                │
-                ▼
-          Accuracy / Precision
-          Recall / F1-Score
-```
-
----
-
-# ⚠️ Limitations
-
-The current implementation has several limitations:
-
-* Supports one hand at a time.
-* Recognition quality depends on the training dataset.
-* Poor lighting can affect hand landmark detection.
-* Heavy hand occlusion may cause detection failure.
-* Extreme hand rotations may reduce recognition accuracy.
-* Only five gesture classes are currently supported.
-* The confidence threshold is fixed at 50%.
-* The PDF viewer renders document pages as images, which may require additional memory for large PDFs.
-* Real-time performance depends on camera quality and computer hardware.
-
----
-
-# 🔮 Future Improvements
-
-Possible improvements include:
-
-### 🤚 Gesture Recognition
-
-* Support multiple hands.
-* Add more gesture classes.
-* Increase dataset diversity.
-* Add data augmentation.
-* Compare Random Forest with SVM, KNN, and neural networks.
-* Add temporal gesture recognition.
-
-### 🎥 Real-Time Performance
-
-* Improve detection stability.
-* Add FPS monitoring.
-* Add configurable confidence thresholds.
-* Optimize processing for lower-end hardware.
-
-### 📄 PDF Controller
-
-* Add zoom gestures.
-* Add annotation gestures.
-* Add presentation mode.
-* Add customizable gesture mappings.
-* Add previous/next document controls.
-
-### 🧠 Machine Learning
-
-* Add cross-validation.
-* Generate confusion matrices.
-* Perform hyperparameter optimization.
-* Compare multiple classification algorithms.
-* Analyze per-class performance.
-
----
-
-# 🎓 Academic Context
-
-This project was developed as a **Pattern Recognition project** demonstrating the application of machine learning and computer vision to real-time human-computer interaction.
-
-It combines:
-
-* Feature Extraction
-* Landmark Detection
-* Feature Normalization
-* Machine Learning Classification
-* Model Evaluation
-* Real-Time Computer Vision
-* Human-Computer Interaction
-
----
-
-# 📌 Project Status
+#  Project Status
 
 **Status: Completed Academic Project / Prototype**
 
