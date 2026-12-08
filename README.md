@@ -523,12 +523,3 @@ PDF_PATH = "./chapter1.pdf"
 
 The application displays the PDF and camera feed simultaneously.
 
----
-
-
-#  Project Status
-
-**Status: Completed Academic Project / Prototype**
-
-The project provides a complete workflow from dataset processing and model training to real-time gesture recognition and gesture-controlled PDF navigation , with Dina and Sofyan 
-
